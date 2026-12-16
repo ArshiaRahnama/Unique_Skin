@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unique Skin — Live Preview</title>
+<style>
+  
+  html,body{margin:0;height:100%;background:#0b0f19;overflow:hidden}
+  /* fake in-game backdrop so the glass panel can be judged in context */
+  .scene{position:fixed;inset:0;
+    background:
+      radial-gradient(34% 60% at 30% 58%, rgba(255,214,150,.34), transparent 70%),
+      radial-gradient(60% 70% at 28% 62%, rgba(255,170,90,.30), transparent 62%),
+      radial-gradient(50% 55% at 20% 20%, rgba(70,110,190,.32), transparent 65%),
+      linear-gradient(180deg,#1a2233 0%,#0d1220 55%,#07090f 100%)}
+  .scene::before{content:"";position:absolute;left:23%;bottom:9%;width:12%;height:62%;
+    border-radius:46% 46% 18% 18%/22% 22% 6% 6%;
+    background:linear-gradient(180deg,rgba(10,12,20,.92),rgba(4,6,12,.96));
+    filter:blur(.4px);box-shadow:0 0 90px rgba(0,0,0,.65)}
+  .scene::after{content:"";position:absolute;left:19%;bottom:5%;width:20%;height:5%;
+    background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);}
+  .scene.photo::before,.scene.photo::after{display:none}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent}
+</style>
+</head>
+<body>
+<div class="scene"></div>
+<iframe id="ui" src="../ui/index.html" title="Skin menu"></iframe>
+<script>
+  // Demo data — mimics what client/main.lua sends via SendNUIMessage({type:'show'})
+  const el=(name,label,value,max,extra={})=>Object.assign({name,label,value,min:0,max},extra);
+  const elements=[
+    el('tshirt_1','Tshirt',15,260), el('tshirt_2','Tshirt tex',0,12,{textureof:'tshirt_1'}),
+    el('torso_1','Torso',123,400),  el('torso_2','Torso tex',0,20,{textureof:'torso_1'}),
+    el('arms','Arms',15,200),       el('arms_2','Arms tex',0,10,{textureof:'arms'}),
+    el('pants_1','Pants',69,200),   el('pants_2','Pants tex',0,16,{textureof:'pants_1'}),
+    el('shoes_1','Shoes',43,150),   el('shoes_2','Shoes tex',0,12,{textureof:'shoes_1'}),
+    el('bproof_1','Bulletproof',62,60), el('bproof_2','Bproof tex',0,6,{textureof:'bproof_1'}),
+    el('mask_1','Mask',8,200),      el('mask_2','Mask tex',0,8,{textureof:'mask_1'}),
+    el('glasses_1','Glasses',-1,40),el('watches_1','Watches',-1,30),
+    el('sex','Sex',0,1), el('face_1','Mother',21,45), el('face_2','Father',4,45), el('face_3','Resemblance',50,100), el('skin','Skin',12,45),
+    el('eye_color','Eye color',6,31), el('nose_1','Nose width',-2,10,{min:-10}), el('nose_2','Nose tip',3,10,{min:-10}),
+    el('cheeks_1','Cheek height',0,10,{min:-10}), el('lip_thickness','Lip fullness',1,10,{min:-10}), el('jaw_1','Jaw width',-3,10,{min:-10}),
+    el('chin_1','Chin height',0,10,{min:-10}), el('neck_thickness','Neck',0,10,{min:-10}),
+    el('hair_1','Hair',18,80), el('hair_2','Hair tex',0,8,{textureof:'hair_1'}), el('hair_color_1','Hair color',12,63), el('hair_color_2','Highlights',30,63),
+    el('beard_1','Beard',4,28), el('beard_2','Beard opacity',7,10), el('eyebrows_1','Eyebrow style',3,33), el('chest_1','Chest hair',0,16),
+    el('makeup_1','Makeup',0,74), el('lipstick_1','Lipstick',0,9), el('blush_1','Blush',0,6), el('age_1','Wrinkles',0,14), el('sun_1','Sun damage',0,10)
+  ];
+  const q=new URLSearchParams(location.search);
+  const f=document.getElementById('ui');
+  // Loads the same JSON dictionaries the Lua side sends to the UI.
+  async function show(){
+    const codes=['en','fa'], locales={};
+    for(const c of codes) locales[c]=await (await fetch('../locales/'+c+'.json')).json();
+    f.contentWindow.postMessage({
+      type:'show', mode:q.get('mode')||'full', title:'Skin', elements,
+      colors:{primary:q.get('primary')||'#a16207',secondary:q.get('secondary')||q.get('primary')||'#e8b230'},
+      locales, order:codes, lang:q.get('lang')||'en', allowSwitch:q.get('switch')!=='0'
+    },'*');
+  }
+  if(q.get('bg')) document.querySelector('.scene').style.cssText+=';background:#000 url('+q.get('bg')+') '+(q.get('pos')||'center 30%')+'/cover no-repeat';
+  if(q.get('bg')) document.querySelector('.scene').classList.add('photo');
+  f.addEventListener('load',()=>{
+    if(q.get('side')==='left'){
+      const st=f.contentDocument.createElement('style');
+      st.textContent='.skin-panel{right:auto!important;left:28px}html[dir="ltr"] .hint-chip{left:auto;right:24px}';
+      f.contentDocument.head.appendChild(st);
+    }
+    setTimeout(show,250);
+  });
+  // ?mode=outfit · ?lang=fa · ?primary=%236d28d9&secondary=%23a78bfa
+</script>
+</body>
+</html>
