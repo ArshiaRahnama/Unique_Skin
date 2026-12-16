@@ -54,9 +54,6 @@ Glass UI · multi-language · themeable · works on ESX (old + Legacy) and QBCor
   <sub>Four themes, one config line each.</sub>
 </p>
 
-> **Try it without the game:** run `python -m http.server 8000` from the repo root, then open `http://localhost:8000/preview/index.html`.
-> Query parameters: `?mode=outfit`, `?lang=fa`, `?primary=%236d28d9&secondary=%23a78bfa`. Also works on GitHub Pages.
-
 ---
 
 ## Compatibility
