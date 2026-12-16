@@ -34,10 +34,6 @@ Glass UI · multi-language · themeable · works on ESX (old + Legacy) and QBCor
 ## Screenshots
 
 <p align="center">
-  <img src="docs/preview-main.png" width="100%" alt="Clothes tab" />
-</p>
-
-<p align="center">
   <img src="docs/in-game.jpg" width="100%" alt="Unique Skin running in-game" /><br/>
   <sub>Running on a live server. The accent colour is pushed by the server through <code>unique_menu:settings</code>. Set <code>Config.LockColors = true</code> to keep your own theme.</sub>
 </p>
@@ -56,11 +52,6 @@ Glass UI · multi-language · themeable · works on ESX (old + Legacy) and QBCor
 <p align="center">
   <img src="docs/themes.png" width="100%" alt="Theme presets" /><br/>
   <sub>Four themes, one config line each.</sub>
-</p>
-
-<p align="center">
-  <img src="docs/preview-search.png" width="100%" alt="Search" /><br/>
-  <sub>Instant search across every component.</sub>
 </p>
 
 > **Try it without the game:** run `python -m http.server 8000` from the repo root, then open `http://localhost:8000/preview/index.html`.
